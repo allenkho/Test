@@ -1,0 +1,17 @@
+# Copied to configuration.yaml by scripts/init.sh (Zigbee2MQTT rewrites that file at runtime).
+# MQTT credentials, serial port and frontend token come from environment variables (docker-compose.yml).
+homeassistant:
+  enabled: true
+frontend:
+  enabled: true
+  port: 8080
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883
+serial:
+  adapter: ember            # SLZB-06M (EFR32MG21). Use zstack for CC2652-based SLZB-06.
+advanced:
+  network_key: GENERATE
+  pan_id: GENERATE
+  ext_pan_id: GENERATE
+  log_level: info
