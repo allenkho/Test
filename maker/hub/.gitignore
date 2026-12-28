@@ -1,0 +1,10 @@
+.env
+mosquitto/config/passwd
+mosquitto/data/
+zigbee2mqtt/*
+!zigbee2mqtt/configuration.example.yaml
+esphome/secrets.yaml
+esphome/.esphome/
+homeassistant/*
+!homeassistant/configuration.yaml
+!homeassistant/packages/

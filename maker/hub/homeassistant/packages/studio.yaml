@@ -1,0 +1,62 @@
+# Studio package: humidity control (H1) + power sequence (H2).
+# Rename switch.* entity ids to match your Zigbee plugs after pairing them in Zigbee2MQTT.
+automation:
+  - id: studio_dehumidifier_on
+    alias: Studio dehumidifier on above 60% RH
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.studio_climate_humidity
+        above: 60
+        for: "00:10:00"
+    actions:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.studio_dehumidifier
+      - action: persistent_notification.create
+        data:
+          title: Studio humidity high
+          message: "RH {{ states('sensor.studio_climate_humidity') }}% - dehumidifier on."
+
+  - id: studio_dehumidifier_off
+    alias: Studio dehumidifier off below 55% RH
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.studio_climate_humidity
+        below: 55
+        for: "00:10:00"
+    actions:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.studio_dehumidifier
+
+script:
+  # Order prevents speaker thumps: monitors on last, off first.
+  studio_power_on:
+    alias: Studio power on
+    sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.studio_mixer
+      - delay: "00:00:02"
+      - action: switch.turn_on
+        target:
+          entity_id: switch.studio_interfaces
+      - delay: "00:00:03"
+      - action: switch.turn_on
+        target:
+          entity_id: switch.studio_monitors
+
+  studio_power_off:
+    alias: Studio power off
+    sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.studio_monitors
+      - delay: "00:00:03"
+      - action: switch.turn_off
+        target:
+          entity_id: switch.studio_interfaces
+      - delay: "00:00:02"
+      - action: switch.turn_off
+        target:
+          entity_id: switch.studio_mixer
